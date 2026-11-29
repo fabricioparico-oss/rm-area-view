@@ -70,7 +70,9 @@ header p{margin:0;color:#cfe3ee;font-size:14px;max-width:760px;line-height:1.5}
 .cmp th:first-child,.cmp td:first-child{text-align:left;color:#6b7580;font-weight:600}
 .cmp thead th{background:var(--navy);color:#fff;font-weight:700;text-align:center}
 .cmp td.mg{color:#0f5132;font-weight:700}
-.cmp tr.sep td{border-top:2px solid var(--line)}
+.cmp td.best{background:#0f5132;color:#fff;font-weight:700}
+.cmp td.cur{outline:2px solid var(--blue);outline-offset:-2px}
+.cmp td.neg{color:#b02a37}
 .cmp tr:last-child td{border-bottom:none}
 .disc{padding:12px 30px 26px;color:#9aa3ad;font-size:11.5px;line-height:1.5;background:var(--paper)}
 #editbar{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(11,47,67,.97);color:#fff;padding:12px 16px;box-shadow:0 -4px 20px rgba(0,0,0,.4)}
@@ -91,10 +93,14 @@ header p{margin:0;color:#cfe3ee;font-size:14px;max-width:760px;line-height:1.5}
     <button class="tab" data-grupo="remanescente">Área Remanescente</button>
     <button class="tab" data-grupo="todos">Visão completa</button>
     <div class="scenario">
-      <span>Cenário de preço</span>
+      <span>Venda</span>
       <button data-sc="A" class="active">A</button>
       <button data-sc="B">B</button>
       <button data-sc="C">C</button>
+      <span style="margin-left:12px">Custo</span>
+      <button data-cc="A" class="active">A</button>
+      <button data-cc="B">B</button>
+      <button data-cc="C">C</button>
     </div>
   </div>
   <div class="layout">
@@ -110,11 +116,11 @@ header p{margin:0;color:#cfe3ee;font-size:14px;max-width:760px;line-height:1.5}
     <div><div class="lbl">VGV — Cenário <span id="scnLabel">A</span> <span class="scn" id="scnGrupo">(As Vilas)</span></div></div>
     <div class="vgv" id="vgvTotal">—</div>
   </div>
-  <div class="disc">Valores de áreas (terrenos das glebas) conforme Alvará de Desdobro da Prefeitura de Jaguariúna. Áreas por unidade conferidas em alvará/matrícula. Vilas em JAGUARIÚNA, produto classe média/média baixa. Preços de venda por m² de área privativa (cenários A/B/C) — referência regional ~R$ 6.000–7.000/m² (a definir o valor de Jaguariúna). NÃO comparável a Valinhos (Spadaccia). Custo de obra = premissa a confirmar. Valores sujeitos ao ok do Fabrício. Custo de obra = premissa de trabalho a confirmar. Material anonimizado para apresentação prévia (pré-NDA).</div>
+  <div class="disc">Valores de áreas (terrenos das glebas) conforme Alvará de Desdobro da Prefeitura de Jaguariúna. Áreas por unidade conferidas em alvará/matrícula. Vilas em JAGUARIÚNA, produto classe média/média baixa. Preços de venda por m² de área privativa (cenários A/B/C) — cenário A = mercado Jaguariúna (~R$ 4.900/m² casas, pesquisa própria nov/2026; agregadores), C = meta premium (~R$ 6.900). Campinas ~R$ 8.184/m² (ref). NÃO comparável a Valinhos (Spadaccia). Custo de obra meta R$ 3.800/m² (cotações iniciais R$ 4.500, negociando abaixo de R$ 4.200). Valores sujeitos ao ok do Fabrício. Custo de obra = premissa de trabalho a confirmar. Material anonimizado para apresentação prévia (pré-NDA).</div>
 </div>
 <script>
-const ZONES = [{"id": "veneza", "grupo": "vilas", "nome": "Vila Veneza", "tag": "ENTREGUE · resta 1", "x": 33.6, "y": 30.5, "cor": "#2e7d5b", "subtitulo": "1ª vila — entregue e praticamente vendida (resta 1 unidade)", "terreno": null, "unidades": 57, "area_un": 101.06, "custo_m2": 2300, "precos_m2": {"A": 6000, "B": 6500, "C": 7000}, "nota": "Prova de execução máxima: ~57 casas entregues e só 1 ainda disponível. Sobrados de 3 dormitórios, 101,06 m² construídos em lotes de 200 m², condomínio fechado com portaria, piscina e espaço gourmet. ⚠ Nº total e preço realizado a confirmar com o Cleiton."}, {"id": "florenca", "grupo": "vilas", "nome": "Vila Florença", "tag": "Gleba 01 · aprovada", "x": 60.1, "y": 26.9, "cor": "#114c6b", "subtitulo": "Condomínio residencial fechado — 57 casas", "terreno": 10057.43, "unidades": 57, "area_un": 90.3, "custo_m2": 2300, "precos_m2": {"A": 6000, "B": 6500, "C": 7000}, "nota": "Projeto APROVADO em Jaguariúna. 57 casas, sobrado 2–3 dorms, ~90 m² de área privativa (92,62 m² construídos). Produto classe média, lazer com portaria, salão e piscina. Medidas conferidas no alvará."}, {"id": "milao", "grupo": "vilas", "nome": "Village Milão", "tag": "Gleba 02 · aprovada", "x": 73.5, "y": 24.7, "cor": "#114c6b", "subtitulo": "Condomínio residencial fechado — 56 casas", "terreno": 10170.77, "unidades": 56, "area_un": 72.8, "custo_m2": 2300, "precos_m2": {"A": 6000, "B": 6500, "C": 7000}, "nota": "Projeto APROVADO em Jaguariúna. 56 casas, sobrado 2–3 dorms, ~72,80 m² de área privativa (95,84 m² construídos). Produto classe média / média baixa, mesmo padrão de lazer. Medidas conferidas no alvará."}, {"id": "vila3", "grupo": "vilas", "nome": "Gleba 03 — Remanescente", "tag": "Gleba 03 · em estudo", "x": 86.7, "y": 22, "cor": "#2f7ab0", "subtitulo": "Área remanescente das vilas — a desenvolver", "terreno": 7545.17, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "nota": "Terceira gleba (7.545,17 m²), ainda sem projeto aprovado — potencial de uma 3ª vila no mesmo padrão ou densidade maior. Estoque de terra pronto para desenvolver."}, {"id": "torres", "grupo": "remanescente", "nome": "Torres Multifamiliar", "tag": "Vertical", "x": 58.4, "y": 83.2, "cor": "#7a4fb0", "subtitulo": "Prédios residenciais (parceria vertical)", "terreno": 30154.0, "unidades": 240, "area_un": 68, "custo_m2": 3200, "precos_m2": {"A": 6500, "B": 7200, "C": 7900}, "nota": "Área multifamiliar vertical do estudo (30.154 m²). Torres do parceiro incorporador."}, {"id": "comercial", "grupo": "remanescente", "nome": "Lotes Comerciais", "tag": "Comércio", "x": 62, "y": 80, "cor": "#b07a2f", "subtitulo": "Lotes de uso comercial / serviços", "terreno": 11303.64, "unidades": 14, "area_un": null, "custo_m2": null, "precos_m2": {"A": 4500, "B": 5000, "C": 5500}, "comercial": true, "nota": "14 lotes comerciais (área comercial do estudo = 11.303,64 m²). Precificados por m² de terreno."}, {"id": "idosos", "grupo": "remanescente", "nome": "Casa de Idosos", "tag": "Diferencial", "x": 80, "y": 48, "cor": "#c0556b", "subtitulo": "Residencial sênior — âncora de valor", "terreno": null, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "nota": "Equipamento âncora (lotes 16/17 do estudo). Diferencial forte para o investidor — demanda crescente e renda recorrente."}, {"id": "parque", "grupo": "remanescente", "nome": "Parque Central & APP", "tag": "Área verde", "x": 55, "y": 55, "cor": "#2e7d32", "subtitulo": "Parque + Área de Preservação Permanente", "terreno": 16382.0, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "amenidade": true, "nota": "16.382 m² de área verde + praça. Não vendável — é a amenidade que valoriza todo o entorno. As ruas passam ao redor do parque."}];
-let SC = "A", GRUPO = "vilas", SEL = null;
+const ZONES = [{"id": "veneza", "grupo": "vilas", "nome": "Vila Veneza", "tag": "ENTREGUE · resta 1", "x": 33.6, "y": 30.5, "cor": "#2e7d5b", "subtitulo": "1ª vila — entregue e praticamente vendida (resta 1 unidade)", "terreno": null, "unidades": 57, "area_un": 101.06, "custos_m2": {"A": 3800, "B": 4200, "C": 4500}, "precos_m2": {"A": 4900, "B": 5900, "C": 6900}, "nota": "Prova de execução máxima: ~57 casas entregues e só 1 ainda disponível. Sobrados de 3 dormitórios, 101,06 m² construídos em lotes de 200 m², condomínio fechado com portaria, piscina e espaço gourmet. ⚠ Nº total e preço realizado a confirmar com o Cleiton."}, {"id": "florenca", "grupo": "vilas", "nome": "Vila Florença", "tag": "Gleba 01 · aprovada", "x": 60.1, "y": 26.9, "cor": "#114c6b", "subtitulo": "Condomínio residencial fechado — 57 casas", "terreno": 10057.43, "unidades": 57, "area_un": 90.3, "custos_m2": {"A": 3800, "B": 4200, "C": 4500}, "precos_m2": {"A": 4900, "B": 5900, "C": 6900}, "nota": "Projeto APROVADO em Jaguariúna. 57 casas, sobrado 2–3 dorms, ~90 m² de área privativa (92,62 m² construídos). Produto classe média, lazer com portaria, salão e piscina. Medidas conferidas no alvará."}, {"id": "milao", "grupo": "vilas", "nome": "Village Milão", "tag": "Gleba 02 · aprovada", "x": 73.5, "y": 24.7, "cor": "#114c6b", "subtitulo": "Condomínio residencial fechado — 56 casas", "terreno": 10170.77, "unidades": 56, "area_un": 72.8, "custos_m2": {"A": 3800, "B": 4200, "C": 4500}, "precos_m2": {"A": 4900, "B": 5900, "C": 6900}, "nota": "Projeto APROVADO em Jaguariúna. 56 casas, sobrado 2–3 dorms, ~72,80 m² de área privativa (95,84 m² construídos). Produto classe média / média baixa, mesmo padrão de lazer. Medidas conferidas no alvará."}, {"id": "vila3", "grupo": "vilas", "nome": "Gleba 03 — Remanescente", "tag": "Gleba 03 · em estudo", "x": 86.7, "y": 22, "cor": "#2f7ab0", "subtitulo": "Área remanescente das vilas — a desenvolver", "terreno": 7545.17, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "nota": "Terceira gleba (7.545,17 m²), ainda sem projeto aprovado — potencial de uma 3ª vila no mesmo padrão ou densidade maior. Estoque de terra pronto para desenvolver."}, {"id": "torres", "grupo": "remanescente", "nome": "Torres Multifamiliar", "tag": "Vertical", "x": 58.4, "y": 83.2, "cor": "#7a4fb0", "subtitulo": "Prédios residenciais (parceria vertical)", "terreno": 30154.0, "unidades": 240, "area_un": 68, "custos_m2": {"A": 4500, "B": 5000, "C": 5500}, "precos_m2": {"A": 5500, "B": 6100, "C": 6800}, "nota": "Área multifamiliar vertical do estudo (30.154 m²). Torres do parceiro incorporador."}, {"id": "comercial", "grupo": "remanescente", "nome": "Lotes Comerciais", "tag": "Comércio", "x": 62, "y": 80, "cor": "#b07a2f", "subtitulo": "Lotes de uso comercial / serviços", "terreno": 11303.64, "unidades": 14, "area_un": null, "custo_m2": null, "precos_m2": {"A": 4500, "B": 5000, "C": 5500}, "comercial": true, "nota": "14 lotes comerciais (área comercial do estudo = 11.303,64 m²). Precificados por m² de terreno."}, {"id": "idosos", "grupo": "remanescente", "nome": "Casa de Idosos", "tag": "Diferencial", "x": 80, "y": 48, "cor": "#c0556b", "subtitulo": "Residencial sênior — âncora de valor", "terreno": null, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "nota": "Equipamento âncora (lotes 16/17 do estudo). Diferencial forte para o investidor — demanda crescente e renda recorrente."}, {"id": "parque", "grupo": "remanescente", "nome": "Parque Central & APP", "tag": "Área verde", "x": 55, "y": 55, "cor": "#2e7d32", "subtitulo": "Parque + Área de Preservação Permanente", "terreno": 16382.0, "unidades": null, "area_un": null, "custo_m2": null, "precos": null, "amenidade": true, "nota": "16.382 m² de área verde + praça. Não vendável — é a amenidade que valoriza todo o entorno. As ruas passam ao redor do parque."}];
+let SC = "A", CC = "A", GRUPO = "vilas", SEL = null;
 const EDIT = new URLSearchParams(location.search).get('edit')==='1';
 const LSKEY='mp_pins_v2';
 try{const sv=JSON.parse(localStorage.getItem(LSKEY)||'{}');ZONES.forEach(z=>{if(sv[z.id]){z.x=sv[z.id][0];z.y=sv[z.id][1];}});}catch(e){}
@@ -130,12 +136,13 @@ function calc(z, sc){
   }
   if(z.precos_m2 && z.unidades){
     const areaPriv = z.unidades * z.area_un;
-    const vgv = areaPriv * z.precos_m2[sc];               // preço por m² de área privativa
-    const custo = areaPriv * (z.custo_m2||0);
+    const obraM2 = z.custos_m2? z.custos_m2[CC] : (z.custo_m2||0);
+    const vgv = areaPriv * z.precos_m2[sc];
+    const custo = areaPriv * obraM2;
     const result = vgv - custo;
     const roi = custo? result/custo : null;
     const precoUnidade = z.area_un * z.precos_m2[sc];
-    return {vgv, custo, result, roi, areaPriv, precoUnidade, modo:"resid"};
+    return {vgv, custo, result, roi, areaPriv, precoUnidade, obraM2, modo:"resid"};
   }
   return null;
 }
@@ -187,7 +194,7 @@ function renderPanel(z){
     cells+=cell('Área privativa', fmtM2(r.areaPriv));
     cells+=cell('Preço venda ('+SC+')', 'R$ '+z.precos_m2[SC].toLocaleString('pt-BR')+'/m²');
     cells+=cell('Preço/unidade', fmtBRL(r.precoUnidade));
-    cells+=cell('Custo de obra', 'R$ '+z.custo_m2.toLocaleString('pt-BR')+'/m²');
+    cells+=cell('Custo obra ('+CC+')', 'R$ '+r.obraM2.toLocaleString('pt-BR')+'/m²');
     cells+=cell('VGV', fmtBRL(r.vgv), 'hl');
     cells+=cell('Resultado', fmtBRL(r.result));
     cells+=cell('ROI s/ obra', (r.roi*100).toFixed(0)+'%', 'roi');
@@ -201,26 +208,23 @@ function renderPanel(z){
   p.innerHTML='<div class="card" style="--c:'+z.cor+'"><span class="tag">'+z.tag+'</span><h2>'+z.nome+'</h2>'+sub+'<div class="grid">'+cells+'</div>'+compareTable(z)+note+'</div>';
 }
 function compareTable(z){
-  if(!z.precos_m2 || z.comercial || !z.unidades || !z.custo_m2) return '';
-  const obra=z.custo_m2, areaPriv=z.unidades*z.area_un, SCS=['A','B','C'];
-  let head='<tr><th>Por m²</th>'; SCS.forEach(s=>head+='<th>'+s+'</th>'); head+='</tr>';
-  const row=(lbl,fn,cls,sep)=>{let r='<tr'+(sep?' class="sep"':'')+'><td>'+lbl+'</td>'; SCS.forEach(s=>r+='<td class="'+(cls||'')+'">'+fn(s)+'</td>'); return r+'</tr>';};
-  const v=s=>z.precos_m2[s];
-  let b='';
-  b+=row('Venda', s=>'R$ '+v(s).toLocaleString('pt-BR'));
-  b+=row('Obra',  s=>'R$ '+obra.toLocaleString('pt-BR'));
-  b+=row('Margem',s=>'R$ '+(v(s)-obra).toLocaleString('pt-BR'),'mg');
-  b+=row('VGV',   s=>fmtBRL(areaPriv*v(s)),'',true);
-  b+=row('Resultado', s=>fmtBRL(areaPriv*(v(s)-obra)),'mg');
-  b+=row('ROI s/ obra', s=>Math.round((v(s)-obra)/obra*100)+'%');
-  return '<div class="cmp"><div class="hd">Custo de obra × Preço de venda — cenários A / B / C</div><table><thead>'+head+'</thead><tbody>'+b+'</tbody></table></div>';
+  if(!z.precos_m2 || z.comercial || !z.unidades || !z.custos_m2) return '';
+  const KS=['A','B','C'];
+  let head='<tr><th>Margem/m²</th>'; KS.forEach(sc=>head+='<th>V'+sc+'<br>'+z.precos_m2[sc].toLocaleString('pt-BR')+'</th>'); head+='</tr>';
+  let body='';
+  KS.forEach(cc=>{const obra=z.custos_m2[cc];
+    body+='<tr><td>Obra '+cc+'<br>'+obra.toLocaleString('pt-BR')+'</td>';
+    KS.forEach(sc=>{const m=z.precos_m2[sc]-obra; const best=(cc==='A'&&sc==='C'); const cur=(cc===CC&&sc===SC);
+      body+='<td class="'+(m>=0?'mg':'neg')+(best?' best':'')+(cur?' cur':'')+'">'+(m>=0?'R$ ':'-R$ ')+Math.abs(m).toLocaleString('pt-BR')+'</td>';});
+    body+='</tr>';});
+  return '<div class="cmp"><div class="hd">Margem por m² — 3 custos × 3 vendas · ⭐ objetivo = menor custo × melhor venda</div><table><thead>'+head+'</thead><tbody>'+body+'</tbody></table></div>';
 }
 function cell(k,v,cls){return '<div class="cell '+(cls||'')+'"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>';}
 function totalVGV(){
   const set = GRUPO==='todos'? ZONES : ZONES.filter(z=>z.grupo===GRUPO);
   let t=0; set.forEach(z=>{const r=calc(z,SC); if(r) t+=r.vgv;});
   document.getElementById('vgvTotal').textContent = t? fmtBRL(t) : '—';
-  document.getElementById('scnLabel').textContent = SC;
+  document.getElementById('scnLabel').textContent = 'V'+SC+' · Obra '+CC;
   const names={vilas:'(As Vilas)',remanescente:'(Área Remanescente)',todos:'(Visão completa)'};
   document.getElementById('scnGrupo').textContent = names[GRUPO];
 }
@@ -230,11 +234,15 @@ function setGrupo(g){
   pins(); totalVGV();
 }
 document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>setGrupo(t.dataset.grupo));
-document.querySelectorAll('.scenario button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.scenario button[data-sc]').forEach(b=>b.onclick=()=>{
   SC=b.dataset.sc;
-  document.querySelectorAll('.scenario button').forEach(x=>x.classList.toggle('active',x===b));
-  if(SEL) renderPanel(ZONES.find(z=>z.id===SEL));
-  totalVGV();
+  document.querySelectorAll('.scenario button[data-sc]').forEach(x=>x.classList.toggle('active',x===b));
+  if(SEL) renderPanel(ZONES.find(z=>z.id===SEL)); totalVGV();
+});
+document.querySelectorAll('.scenario button[data-cc]').forEach(b=>b.onclick=()=>{
+  CC=b.dataset.cc;
+  document.querySelectorAll('.scenario button[data-cc]').forEach(x=>x.classList.toggle('active',x===b));
+  if(SEL) renderPanel(ZONES.find(z=>z.id===SEL)); totalVGV();
 });
 // assign pin numbers per group order
 (function(){let i=0;ZONES.forEach(z=>{z.tagNum=++i;});})();
