@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Villas Jaguariúna — Oportuna</title>
+<style>
+:root{
+  --cream:#F3F0EA; --paper:#FBFAF6; --ink:#17191B; --ink2:#3A4248;
+  --amber:#2E8BB2; --amber2:#4FB0DC; --muted:#6E7681; --line:#DEE2E0;
+  --brand-deep:#114C6B;
+  --serif:"Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0b0a09;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+.deck{display:flex;flex-direction:column;align-items:center;gap:26px;padding:26px}
+.slide{position:relative;width:100%;max-width:1280px;aspect-ratio:16/9;border-radius:16px;overflow:hidden;box-shadow:0 24px 70px #0009}
+.logo-cover{height:clamp(34px,4.4vw,60px);width:auto;display:block;filter:drop-shadow(0 2px 10px #0006)}
+.logo-mark{position:absolute;right:clamp(20px,2.4vw,40px);top:clamp(16px,2vw,30px);height:clamp(26px,2.9vw,40px);width:auto;opacity:.92;z-index:3}
+.topbar{position:absolute;left:0;top:0;height:5px;width:100%;background:linear-gradient(90deg,var(--brand-deep),var(--amber) 55%,var(--amber2));z-index:4}
+.pg{position:absolute;right:clamp(18px,2.2vw,34px);bottom:clamp(14px,1.6vw,24px);color:var(--muted);font-size:clamp(8px,.8vw,11px);letter-spacing:.18em;font-weight:700}
+
+/* ===== COVER / DARK ===== */
+.cover,.dark{background:#0d0b0a}
+.cover .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.55) 0%,rgba(10,9,8,0) 26%,rgba(10,9,8,.12) 55%,rgba(10,9,8,.82) 100%)}
+.cover .top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:clamp(16px,2.6vw,30px) clamp(20px,3.2vw,44px);color:#F4EFE7}
+.tag{font-size:clamp(8px,.82vw,11px);letter-spacing:.26em;color:#D8CDBB;border:1px solid #ffffff33;padding:6px 12px;border-radius:40px;white-space:nowrap}
+.cover .foot{position:absolute;left:0;right:0;bottom:0;padding:clamp(22px,4vw,56px) clamp(20px,3.2vw,52px)}
+.eyebrow{color:var(--amber);letter-spacing:.24em;font-weight:800;font-size:clamp(9px,1.05vw,14px)}
+.cover .eyebrow{color:var(--amber2);margin-bottom:clamp(8px,1.1vw,16px)}
+.cover h1{font-family:var(--serif);color:#FCF8F0;font-weight:600;line-height:.98;font-size:clamp(34px,6.4vw,86px);letter-spacing:-.01em;text-shadow:0 2px 30px #0006}
+.cover .sub2,.dark .sub2{color:#E7DFD0;font-size:clamp(11px,1.5vw,20px);letter-spacing:.04em;margin-top:clamp(8px,1.2vw,16px);font-weight:500}
+.sub2 b{color:var(--amber2);font-weight:700}
+
+/* ===== LIGHT CONTENT (.rec base) ===== */
+.rec{background:radial-gradient(120% 80% at 88% 6%, #FBFAF6 0%, var(--cream) 46%, #ECEAE3 100%);color:var(--ink);padding:clamp(26px,3.6vw,54px) clamp(26px,3.8vw,60px);display:flex;flex-direction:column}
+.rec .head{flex:0 0 auto}
+.rec h2{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.02;font-size:clamp(23px,3.5vw,50px);margin-top:clamp(7px,.9vw,13px)}
+.rec h2 em{font-style:normal;color:var(--amber)}
+.rec .lead{color:var(--ink2);max-width:64ch;font-size:clamp(11px,1.15vw,16px);line-height:1.5;margin-top:clamp(8px,1vw,14px)}
+.cards{flex:1 1 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.4vw,22px);margin-top:clamp(16px,2vw,30px);align-content:center}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,1.5vw,24px);display:flex;flex-direction:column;gap:9px;box-shadow:0 10px 26px -18px #0000003a}
+.card .ic{width:clamp(30px,3vw,44px);height:clamp(30px,3vw,44px);border-radius:10px;display:grid;place-items:center;background:#E4F0F6;color:var(--amber);flex:0 0 auto}
+.card .ic svg{width:58%;height:58%}
+.card h3{font-family:var(--serif);font-weight:600;font-size:clamp(13px,1.4vw,20px);line-height:1.1}
+.card p{color:var(--muted);font-size:clamp(10px,1.02vw,13.5px);line-height:1.45}
+.card .big{font-family:var(--serif);color:var(--ink);font-size:clamp(20px,2.5vw,36px);line-height:1}
+.card .big sup{font-size:.42em;color:var(--amber);vertical-align:super;font-family:var(--sans);font-weight:700}
+.card .unit{color:var(--muted);font-size:clamp(9px,.95vw,12px);font-weight:600}
+.card .kv{display:flex;gap:16px;margin-top:2px}
+.card .kv div{display:flex;flex-direction:column}
+.card .kv b{font-family:var(--serif);font-size:clamp(15px,1.7vw,24px);font-weight:600}
+.card .kv span{color:var(--muted);font-size:clamp(8.5px,.85vw,11px);letter-spacing:.02em}
+.chip{display:inline-block;margin-top:4px;align-self:flex-start;font-size:clamp(8px,.82vw,11px);font-weight:700;letter-spacing:.08em;color:var(--brand-deep);background:#DCEBF3;border-radius:30px;padding:3px 10px}
+/* deal strip */
+.deal{flex:0 0 auto;margin-top:clamp(14px,1.7vw,26px);display:flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--paper)}
+.deal .side{flex:1;padding:clamp(11px,1.3vw,18px) clamp(14px,1.6vw,24px)}
+.deal .k{color:var(--amber);letter-spacing:.2em;font-weight:800;font-size:clamp(8px,.82vw,11px)}
+.deal .v{font-family:var(--serif);font-size:clamp(12px,1.35vw,19px);margin-top:4px;line-height:1.12}
+.deal .mid{flex:0 0 auto;display:grid;place-items:center;padding:0 clamp(8px,1vw,16px);background:var(--brand-deep);color:#F4EFE7;font-family:var(--serif);font-size:clamp(14px,1.6vw,22px)}
+.note{flex:0 0 auto;margin-top:clamp(9px,1vw,15px);color:var(--muted);font-size:clamp(8.5px,.85vw,11.5px);display:flex;gap:16px;flex-wrap:wrap}
+.note b{color:var(--ink2);font-weight:700}
+
+/* ===== STATEMENT (dark) ===== */
+.stmt{background:linear-gradient(145deg,#12303f 0%,#0d1f2a 60%,#0b1217 100%);color:#F1EFEA;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,5vw,72px)}
+.stmt .eyebrow{color:var(--amber2)}
+.stmt q,.stmt .q{display:block;font-family:var(--serif);font-weight:600;font-size:clamp(22px,3.7vw,52px);line-height:1.12;letter-spacing:-.01em;margin-top:clamp(12px,1.6vw,22px);max-width:20ch}
+.stmt .q b{color:var(--amber2);font-weight:600}
+.stmt .sub2{max-width:60ch;margin-top:clamp(18px,2.3vw,32px)}
+
+/* ===== PRODUCT GRID ===== */
+.prod .grid{flex:1 1 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(10px,1.2vw,18px);margin-top:clamp(16px,2vw,28px);align-content:center}
+.prod .grid img{width:100%;height:100%;object-fit:cover;border-radius:12px;aspect-ratio:3/4;box-shadow:0 12px 30px -18px #0007}
+
+/* ===== BENCHMARK / MARKET ===== */
+.bench{flex:1 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,26px);margin-top:clamp(16px,2vw,28px);align-content:center}
+.bench .b{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,1.8vw,26px)}
+.bench .b h4{color:var(--amber);letter-spacing:.14em;font-weight:800;font-size:clamp(9px,.95vw,12px)}
+.bench .row{display:flex;justify-content:space-between;align-items:baseline;padding:clamp(9px,1vw,14px) 0;border-bottom:1px dashed var(--line)}
+.bench .row:last-child{border-bottom:0}
+.bench .row span{color:var(--muted);font-size:clamp(10px,1.05vw,14px)}
+.bench .row b{font-family:var(--serif);font-size:clamp(14px,1.6vw,22px);color:var(--brand-deep)}
+
+/* ===== TIMELINE ===== */
+.time{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;margin-top:clamp(14px,2vw,26px)}
+.time .bar{display:flex;gap:6px}
+.time .ph{flex:1;background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--amber);border-radius:10px;padding:clamp(11px,1.3vw,18px)}
+.time .ph .n{color:var(--amber);font-weight:800;font-size:clamp(9px,.9vw,12px);letter-spacing:.1em}
+.time .ph h4{font-family:var(--serif);font-size:clamp(12px,1.35vw,19px);margin-top:4px}
+.time .ph span{color:var(--muted);font-size:clamp(9px,.95vw,12.5px)}
+.time .axis{display:flex;justify-content:space-between;margin-top:clamp(10px,1.2vw,16px);color:var(--muted);font-weight:700;font-size:clamp(9px,.95vw,12px);letter-spacing:.06em}
+
+/* ===== NEXT STEPS (dark) ===== */
+.next{background:linear-gradient(145deg,#12303f 0%,#0d1f2a 60%,#0b1217 100%);color:#F1EFEA;display:flex;flex-direction:column;justify-content:center;padding:clamp(30px,4.6vw,66px)}
+.next .eyebrow{color:var(--amber2)}
+.next h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3.6vw,50px);margin-top:clamp(8px,1vw,14px)}
+.next .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.5vw,22px);margin-top:clamp(18px,2.4vw,34px)}
+.next .st{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:14px;padding:clamp(14px,1.7vw,24px)}
+.next .st .n{font-family:var(--serif);color:var(--amber2);font-size:clamp(22px,2.6vw,38px);line-height:1}
+.next .st h4{font-size:clamp(12px,1.3vw,17px);margin-top:8px;font-weight:700}
+.next .st p{color:#C9D4DA;font-size:clamp(10px,1vw,13px);margin-top:4px;line-height:1.4}
+.next .foot2{margin-top:clamp(18px,2.4vw,32px);display:flex;align-items:center;gap:14px;color:#AEBAC1;font-size:clamp(10px,1vw,13px);letter-spacing:.04em}
+.next .foot2 img{height:clamp(22px,2.4vw,34px)}
+
+/* ===== RESPONSIVE (CELULAR) ===== */
+@media (max-width:640px){
+  .deck{padding:12px;gap:14px}
+  .slide{aspect-ratio:auto;min-height:86vh;border-radius:14px}
+  .cover{min-height:92vh}
+  .cover h1{font-size:44px}
+  .cards,.next .steps{grid-template-columns:1fr;align-content:start}
+  .bench,.prod .grid{grid-template-columns:1fr 1fr}
+  .rec h2,.stmt .q,.next h2{font-size:30px}
+  .deal{flex-direction:column}
+  .time .bar{flex-direction:column}
+}
+.cap{color:#8a8172;text-align:center;font-size:12px;letter-spacing:.04em}
+</style>
+</head>
+<body>
+<div class="deck">
+
+  <!-- 1 CAPA -->
+  <section class="slide cover">
+    <img class="bg" src="cover.jpg" alt="">
+    <div class="scrim"></div>
+    <div class="top">
+      <img class="logo-cover" src="logo/logo_white.png" alt="Oportuna">
+      <div class="tag">CONFIDENCIAL · 2026</div>
+    </div>
+    <div class="foot">
+      <div class="eyebrow">OPORTUNIDADE DE INVESTIMENTO IMOBILIÁRIO</div>
+      <h1>Villas Jaguariúna</h1>
+      <div class="sub2">Florença&nbsp;·&nbsp;Milão&nbsp;·&nbsp;<b>Gleba&nbsp;03</b> &nbsp;—&nbsp; projetos aprovados, prontos para executar</div>
+    </div>
+  </section>
+
+  <!-- 2 A OPORTUNIDADE -->
+  <section class="slide stmt">
+    <div class="eyebrow">01 · A OPORTUNIDADE</div>
+    <div class="q">Um projeto <b>aprovado e pronto</b> para construir e vender.</div>
+    <div class="sub2">A Oportuna oferece a cessão da sua posição em três vilas com projetos já aprovados. Entramos com os projetos prontos e a infraestrutura executada; o investidor entra com o capital e a execução — e realiza o retorno da venda.</div>
+    <div class="pg" style="color:#8aa2ad">VILLAS JAGUARIÚNA · 02</div>
+  </section>
+
+  <!-- 3 TRACK RECORD -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">02 · POR QUE ESTA OPORTUNIDADE</div>
+      <h2>A Oportuna já fez o <em>trabalho pesado.</em></h2>
+      <p class="lead">O risco de concepção já foi vencido. Infraestrutura executada, licenças emitidas e capital aplicado na área — o investidor entra com tudo pronto para começar a obra.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5"/></svg></div><h3>Infraestrutura pronta</h3><p>Avenida, rede de água e esgoto já executadas na área. Base urbana entregue.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div><h3>Projetos aprovados</h3><p>Licenças emitidas para Florença, Milão e Gleba 03. Pronto para executar.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><h3>Já investido na área</h3><div class="big">R$ 3,18<sup>*</sup> <span style="font-size:.5em">mi</span></div><p class="unit">capital aplicado pela Oportuna</p></div>
+    </div>
+    <div class="deal">
+      <div class="side"><div class="k">OPORTUNA ENTRA COM</div><div class="v">Projetos prontos &amp; licenças aprovadas</div></div>
+      <div class="mid">+</div>
+      <div class="side"><div class="k">INVESTIDOR ENTRA COM</div><div class="v">Execução &amp; capital para rodar</div></div>
+    </div>
+    <div class="note"><span><b>Vila Veneza:</b> unidade 15 (piso executado) pronta para locação ou venda.</span><span>* valor em verificação final.</span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 03</div>
+  </section>
+
+  <!-- 4 O ATIVO: 3 VILAS -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">03 · O ATIVO</div>
+      <h2>Três vilas, uma só <em>operação.</em></h2>
+      <p class="lead">Projetos aprovados e complementares, prontos para serem executados em conjunto. Quantidades e áreas em confirmação final no memorial aprovado.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><span class="chip">RESIDENCIAL</span><h3>Vila Florença</h3><div class="kv"><div><b>57<sup style="color:var(--amber);font-size:.5em">*</sup></b><span>casas (a confirmar)</span></div></div><p>Projeto aprovado. Padrão de acabamento conforme memorial.</p></div>
+      <div class="card"><span class="chip">RESIDENCIAL</span><h3>Villagio Milão</h3><div class="kv"><div><b>56<sup style="color:var(--amber);font-size:.5em">*</sup></b><span>casas (a confirmar)</span></div><div><b>~95 m²</b><span>por unidade*</span></div></div><p>Projeto aprovado. Tipologia de ~95 m² — área a confirmar.</p></div>
+      <div class="card"><span class="chip">ENTRA NO NEGÓCIO</span><h3>Gleba 03</h3><div class="kv"><div><b>—</b><span>área a confirmar</span></div></div><p>A terceira gleba que compõe a operação. Memorial do desdobro em conferência.</p></div>
+    </div>
+    <div class="note"><span>* Quantidades e áreas em verificação final — serão confirmadas no data room.</span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 04</div>
+  </section>
+
+  <!-- 5 PROJETOS APROVADOS -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">04 · SEGURANÇA JURÍDICA</div>
+      <h2>Licenças <em>emitidas.</em> Nada depende de aprovação futura.</h2>
+      <p class="lead">O ciclo de licenciamento — a etapa mais lenta e incerta de qualquer empreendimento — já está vencido. O investidor assume um ativo pronto para obra.</p>
+    </div>
+    <div class="cards">
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7z"/></svg></div><h3>Vila Florença</h3><p>Projeto residencial aprovado — alvará emitido.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7z"/></svg></div><h3>Villagio Milão</h3><p>Projetos aprovados — documentação disponível no data room.</p></div>
+      <div class="card"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 12l2 2 4-4M12 3l7 4v5c0 5-3 8-7 9-4-1-7-4-7-9V7z"/></svg></div><h3>Desdobro da área</h3><p>Memorial descritivo e planta do desdobro aprovados.</p></div>
+    </div>
+    <div class="note"><span>Documentos integrais disponibilizados no data room após assinatura do NDA.</span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 05</div>
+  </section>
+
+  <!-- 6 O PRODUTO PROPOSTO -->
+  <section class="slide rec prod">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">05 · O PRODUTO</div>
+      <h2>O que será <em>construído.</em></h2>
+      <p class="lead">Renders de ambientação do projeto. As casas ainda não foram construídas; acabamentos conforme o memorial do projeto aprovado.</p>
+    </div>
+    <div class="grid">
+      <img src="render_1.jpg" alt=""><img src="render_2.jpg" alt=""><img src="render_3.jpg" alt=""><img src="render_4.jpg" alt="">
+    </div>
+    <div class="pg">VILLAS JAGUARIÚNA · 06</div>
+  </section>
+
+  <!-- 7 ESTRUTURA DO NEGÓCIO -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">06 · ESTRUTURA DO NEGÓCIO</div>
+      <h2>Uma parceria de <em>posições complementares.</em></h2>
+      <p class="lead">A Oportuna aporta o que já está pronto. O investidor aporta o que falta para transformar o projeto em vendas.</p>
+    </div>
+    <div class="cards" style="grid-template-columns:1fr 1fr">
+      <div class="card"><span class="chip">OPORTUNA ENTRA COM</span><h3>Ativo pronto</h3><p>Projetos aprovados &amp; licenças emitidas · Infraestrutura executada (avenida, água, esgoto) · R$ 3,18 mi* já investidos na área.</p></div>
+      <div class="card"><span class="chip">INVESTIDOR ENTRA COM</span><h3>Capital &amp; execução</h3><p>Capital de obra · Execução e gestão da construção · Comercialização das unidades.</p></div>
+    </div>
+    <div class="deal">
+      <div class="side"><div class="k">RETORNO ALVO</div><div class="v">VGV e rentabilidade — a detalhar na due diligence</div></div>
+      <div class="mid">%</div>
+      <div class="side"><div class="k">PISO DA OPERAÇÃO</div><div class="v">R$ 3,18 mi* — valor em verificação final</div></div>
+    </div>
+    <div class="note"><span>* Todos os números financeiros serão apresentados, com memória de cálculo, no data room após o NDA.</span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 07</div>
+  </section>
+
+  <!-- 8 MERCADO -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">07 · MERCADO</div>
+      <h2>Não vendemos um sonho. Vendemos uma <em>realidade.</em></h2>
+      <p class="lead">Nossas premissas de custo e de venda são ancoradas no mercado do interior de São Paulo — não em projeções otimistas.</p>
+    </div>
+    <div class="bench">
+      <div class="b"><h4>CUSTO DE OBRA · R$/m²</h4>
+        <div class="row"><span>Custo do projeto · viabilidade Oportuna</span><b>~R$ 4.500<sup style="color:var(--amber);font-size:.5em">*</sup></b></div>
+        <div class="row"><span>Inflação da construção · INCC 12m</span><b>+6,77%</b></div>
+      </div>
+      <div class="b"><h4>PREÇO DE VENDA · R$/m²</h4>
+        <div class="row"><span>Referência premium · Campinas (FipeZap)</span><b>R$ 8.184</b></div>
+        <div class="row"><span>Jaguariúna · média geral de anúncios</span><b>~R$ 4,2–4,4 mil</b></div>
+        <div class="row"><span>Preço-alvo do projeto · premium</span><b>a confirmar</b></div>
+      </div>
+    </div>
+    <div class="note"><span><b>Produto premium:</b> villas novas posicionam o preço-alvo acima da média geral da cidade, mais perto do patamar de Campinas. Custo de obra em alta (INCC +6,77%/12m) — travar o custo agora protege a margem. <span style="opacity:.8">*custo em verificação final · fontes: FGV/INCC, FipeZap (2026).</span></span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 08</div>
+  </section>
+
+  <!-- 9 CRONOGRAMA -->
+  <section class="slide rec">
+    <div class="topbar"></div>
+    <img class="logo-mark" src="logo/logo_dark.png" alt="Oportuna">
+    <div class="head">
+      <div class="eyebrow">08 · CRONOGRAMA</div>
+      <h2>Obra de <em>~24 meses.</em></h2>
+      <p class="lead">Do início da execução à entrega — janela de referência set/2026 a ago/2028. Fases detalhadas no cronograma físico-financeiro.</p>
+    </div>
+    <div class="time">
+      <div class="bar">
+        <div class="ph"><div class="n">FASE 1</div><h4>Preliminares &amp; fundações</h4><span>início da execução</span></div>
+        <div class="ph"><div class="n">FASE 2</div><h4>Estrutura &amp; alvenaria</h4><span>corpo da obra</span></div>
+        <div class="ph"><div class="n">FASE 3</div><h4>Acabamentos</h4><span>unidades &amp; áreas comuns</span></div>
+        <div class="ph"><div class="n">FASE 4</div><h4>Entrega &amp; vendas</h4><span>comercialização</span></div>
+      </div>
+      <div class="axis"><span>SET / 2026</span><span>~24 MESES</span><span>AGO / 2028</span></div>
+    </div>
+    <div class="note"><span>Durações por fase conforme cronograma físico-financeiro — em consolidação.</span></div>
+    <div class="pg">VILLAS JAGUARIÚNA · 09</div>
+  </section>
+
+  <!-- 10 PRÓXIMOS PASSOS -->
+  <section class="slide next">
+    <div class="eyebrow">09 · PRÓXIMOS PASSOS</div>
+    <h2>Do interesse à due diligence.</h2>
+    <div class="steps">
+      <div class="st"><div class="n">1</div><h4>NDA assinado</h4><p>Acordo de confidencialidade para abertura das informações.</p></div>
+      <div class="st"><div class="n">2</div><h4>Acesso ao data room</h4><p>Projetos, licenças, memoriais e a memória de cálculo completa.</p></div>
+      <div class="st"><div class="n">3</div><h4>Números &amp; due diligence</h4><p>Viabilidade detalhada, cronograma físico-financeiro e estrutura da operação.</p></div>
+    </div>
+    <div class="foot2"><img src="logo/logo_white.png" alt="Oportuna"><span>Oportuna · Engenharia &amp; Construção</span></div>
+    <div class="pg" style="color:#8aa2ad">VILLAS JAGUARIÚNA · 10</div>
+  </section>
+
+  <div class="cap">Villas Jaguariúna · deck do investidor · v1 (números em verificação)</div>
+</div>
+</body>
+</html>
