@@ -1,0 +1,260 @@
+<title>Oportuna Empreendimentos — Tabela de Preços — Dezembro 2026</title>
+<style>
+  :root{
+    --ground:#f7f6f3; --panel:#ffffff; --ink:#1b2130; --ink-soft:#4a5262;
+    --accent:#1a5e4a; --accent-soft:#edf5f0; --accent-line:#bfe0d2;
+    --muted:#8a8f99; --muted-bg:#f0efec; --line:#e4e2db; --line-soft:#eeece7;
+    --sold:#b0564a; --sold-bg:#f7edeb;
+    --shadow:0 1px 2px rgba(27,33,48,.04),0 8px 24px rgba(27,33,48,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 20px 80px}
+  header.masthead{border-bottom:1px solid var(--line);background:var(--panel)}
+  .mast-inner{max-width:1180px;margin:0 auto;padding:26px 20px 22px}
+  .brand{font-family:Georgia,"Times New Roman",serif;font-size:13px;letter-spacing:.22em;
+    text-transform:uppercase;color:var(--accent);font-weight:700}
+  h1{font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(24px,4vw,34px);
+    margin:6px 0 4px;letter-spacing:-.01em;text-wrap:balance}
+  .subtitle{color:var(--ink-soft);font-size:14px}
+  .reajuste{display:inline-block;margin-top:10px;font-size:12.5px;color:var(--accent);
+    background:var(--accent-soft);border:1px solid var(--accent-line);
+    padding:4px 11px;border-radius:999px;letter-spacing:.02em}
+
+  .controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 6px}
+  .search{flex:1;min-width:200px;position:relative}
+  .search input{width:100%;padding:10px 14px 10px 36px;border:1px solid var(--line);
+    border-radius:9px;background:var(--panel);font-size:14px;color:var(--ink)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);opacity:.45}
+  .search input:focus{outline:2px solid var(--accent-line);outline-offset:1px;border-color:var(--accent)}
+  select.sortsel{padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--panel);
+    font-size:13.5px;color:var(--ink)}
+  .toggle{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--ink-soft);user-select:none;cursor:pointer}
+  .toggle input{accent-color:var(--accent)}
+
+  .tabs{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+  .tab{border:1px solid var(--line);background:var(--panel);color:var(--ink-soft);
+    padding:7px 14px;border-radius:999px;font-size:13.5px;cursor:pointer;white-space:nowrap;
+    display:flex;align-items:center;gap:7px;transition:.12s}
+  .tab:hover{border-color:var(--accent-line)}
+  .tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .tab .cnt{font-size:11.5px;opacity:.7;font-variant-numeric:tabular-nums}
+  .tab.active .cnt{opacity:.85}
+
+  .note{margin:16px 0;border:1px solid #e9d9a6;background:#fcf7e8;border-radius:10px;overflow:hidden}
+  .note summary{cursor:pointer;padding:11px 15px;font-size:13.5px;color:#7a5a12;font-weight:600;
+    list-style:none;display:flex;align-items:center;gap:8px}
+  .note summary::-webkit-details-marker{display:none}
+  .note[open] summary{border-bottom:1px solid #eadcac}
+  .note ul{margin:0;padding:12px 18px 14px 34px;font-size:13px;color:#6b5a2e;line-height:1.55}
+  .note li{margin:4px 0}
+
+  .tablecard{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+    box-shadow:var(--shadow);overflow:hidden;margin-top:14px}
+  .scroll{overflow-x:auto}
+  table{width:100%;border-collapse:collapse;min-width:720px}
+  thead th{position:sticky;top:0;background:var(--panel);text-align:left;
+    font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
+    font-weight:600;padding:13px 16px;border-bottom:1px solid var(--line);white-space:nowrap;
+    cursor:pointer;user-select:none}
+  thead th.num{text-align:right}
+  thead th .arr{opacity:.4;font-size:10px;margin-left:3px}
+  thead th.sorted{color:var(--ink)}
+  thead th.sorted .arr{opacity:1;color:var(--accent)}
+  tbody td{padding:13px 16px;border-bottom:1px solid var(--line-soft);font-size:14px;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fafaf8}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  .dev{color:var(--ink-soft);font-size:12.5px}
+  .unidade{font-weight:600}
+  .preco{font-weight:600;font-size:14.5px;letter-spacing:-.01em}
+  .preco.none{color:var(--muted);font-weight:500;font-style:italic}
+  .m2{color:var(--ink-soft);font-variant-numeric:tabular-nums}
+  .m2 small{color:var(--muted)}
+  .status{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;
+    padding:3px 10px;border-radius:999px;white-space:nowrap}
+  .status .dot{width:7px;height:7px;border-radius:50%}
+  .st-disp{background:var(--accent-soft);color:var(--accent)} .st-disp .dot{background:var(--accent)}
+  .st-vend{background:var(--sold-bg);color:var(--sold)} .st-vend .dot{background:var(--sold)}
+  tr.row-sold{opacity:.62}
+  .warnflag{color:#b5860a;font-size:12px;margin-left:6px;cursor:help}
+
+  .foot{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;
+    padding:14px 16px;border-top:1px solid var(--line);background:#fbfbf9;font-size:12.5px;color:var(--muted)}
+  .count b{color:var(--ink)}
+  .legend{display:flex;gap:16px}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend .dot{width:8px;height:8px;border-radius:50%}
+  .empty{padding:40px;text-align:center;color:var(--muted)}
+  .confidential{text-align:center;margin-top:22px;font-size:11.5px;color:var(--muted);letter-spacing:.04em}
+
+  /* mobile cards */
+  @media(max-width:680px){
+    thead{display:none}
+    table,tbody,tr,td{display:block;width:100%;min-width:0}
+    table{min-width:0}
+    .scroll{overflow-x:visible}
+    tbody tr{border-bottom:1px solid var(--line);padding:12px 14px;position:relative}
+    tbody td{border:none;padding:3px 0;display:flex;justify-content:space-between;gap:12px}
+    tbody td::before{content:attr(data-l);color:var(--muted);font-size:11.5px;
+      text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+    td.num{text-align:right}
+    td.c-status{justify-content:flex-start;margin-top:4px}
+    td.c-status::before{display:none}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="masthead">
+  <div class="mast-inner">
+    <div class="brand">Oportuna Empreendimentos</div>
+    <h1>Tabela de Preços — Dezembro 2026</h1>
+    <div class="subtitle">Tabela de vendas para corretores · referência interna</div>
+    <div class="reajuste">Reajuste 0,30% INCC-M (base nov/2026)</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="tabs" id="tabs"></div>
+
+  <div class="controls">
+    <label class="search">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" type="search" placeholder="Buscar unidade, empreendimento, metragem…" autocomplete="off">
+    </label>
+    <select class="sortsel" id="sortsel">
+      <option value="empreendimento">Ordenar: Empreendimento</option>
+      <option value="unidade">Ordenar: Unidade</option>
+      <option value="m2_casa">Ordenar: M² casa</option>
+      <option value="preco">Ordenar: Preço</option>
+      <option value="status">Ordenar: Status</option>
+    </select>
+    <label class="toggle"><input type="checkbox" id="onlyDisp"> Só disponíveis</label>
+  </div>
+
+  <details class="note">
+    <summary>⚠︎ Verificação de dados — pontos a confirmar com o Felipe</summary>
+    <ul id="flaglist"></ul>
+  </details>
+
+  <div class="tablecard">
+    <div class="scroll">
+      <table id="tbl">
+        <thead><tr>
+          <th data-k="empreendimento">Empreend. <span class="arr"></span></th>
+          <th data-k="unidade">Unidade <span class="arr"></span></th>
+          <th class="num" data-k="m2_casa">M² casa <span class="arr"></span></th>
+          <th class="num" data-k="m2_terreno">M² terreno <span class="arr"></span></th>
+          <th class="num" data-k="preco">Preço (R$) <span class="arr"></span></th>
+          <th data-k="status">Status <span class="arr"></span></th>
+        </tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="foot">
+      <div class="count" id="count"></div>
+      <div class="legend">
+        <span><span class="dot" style="background:#1a5e4a"></span> Disponível</span>
+        <span><span class="dot" style="background:#b0564a"></span> Vendido/Reservado</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="confidential">Documento interno confidencial · preços sujeitos a aprovação · não distribuir fora da Oportuna</div>
+</div>
+
+<script>
+const DATA = {"units": [{"empreendimento": "Spadaccia", "unidade": "1", "m2_casa": 121.67, "m2_terreno": 147.66, "preco": 988514.2296308851, "preco_casa_kit": 1013348.2717508851, "valor_venda": 988514.2296308851, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "2", "m2_casa": 121.67, "m2_terreno": 147.52, "preco": 988514.2296308851, "preco_casa_kit": 1013348.2717508851, "valor_venda": 988514.2296308851, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "18", "m2_casa": 121.67, "m2_terreno": 157.61, "preco": 994516.626, "preco_casa_kit": 1019350.66812, "valor_venda": 994516.626, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "19", "m2_casa": 121.67, "m2_terreno": 129.36, "preco": 977474.6457316296, "preco_casa_kit": 1002308.6878516296, "valor_venda": 977474.6457316296, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "23", "m2_casa": 121.67, "m2_terreno": 129.36, "preco": 977474.6457316296, "preco_casa_kit": 1002308.6878516296, "valor_venda": 977474.6457316296, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "42", "m2_casa": 121.67, "m2_terreno": 129.36, "preco": 977474.6457316296, "preco_casa_kit": 1002308.6878516296, "valor_venda": 977474.6457316296, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "55", "m2_casa": 121.67, "m2_terreno": 131.27, "preco": 978626.86931, "preco_casa_kit": 1003460.91143, "valor_venda": 978626.86931, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Spadaccia", "unidade": "57", "m2_casa": 121.67, "m2_terreno": 129.36, "preco": 977474.6457316296, "preco_casa_kit": 1002308.6878516296, "valor_venda": 977474.6457316296, "status": "disponivel", "_src": "Spadaccia/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L14 (Casa 22)", "quadra": "35", "lote": "14", "n_casa": "22", "m2_casa": null, "m2_terreno": null, "preco": 302812.87894401455, "status": "disponivel", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L15 (Casa 30)", "quadra": "35", "lote": "15", "n_casa": "30", "m2_casa": null, "m2_terreno": null, "preco": 389506.529070656, "status": "disponivel", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L14 (Casa 22)", "quadra": "35", "lote": "14", "n_casa": "22", "m2_casa": null, "m2_terreno": null, "preco": null, "status": "vendido", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L16 (Casa 38)", "quadra": "35", "lote": "16", "n_casa": "38", "m2_casa": null, "m2_terreno": null, "preco": 389506.529070656, "status": "disponivel", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L17 (Casa 46)", "quadra": "35", "lote": "17", "n_casa": "46", "m2_casa": null, "m2_terreno": null, "preco": 389506.529070656, "status": "disponivel", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L18 (Casa 54)", "quadra": "35", "lote": "18", "n_casa": "54", "m2_casa": null, "m2_terreno": null, "preco": null, "status": "vendido", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L19 (Casa 62)", "quadra": "35", "lote": "19", "n_casa": "62", "m2_casa": null, "m2_terreno": null, "preco": null, "status": "vendido", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Monte Mor", "unidade": "Q35 L20 (Casa 70)", "quadra": "35", "lote": "20", "n_casa": "70", "m2_casa": null, "m2_terreno": null, "preco": null, "status": "vendido", "_src": "Monte Mor/DEZEMBRO 2026"}, {"empreendimento": "Luciana", "unidade": "7", "m2_casa": 121.67, "m2_terreno": 150.66, "preco": 1257113.8951082898, "entrada_20": 251422.77902165797, "valor_financiar": 1005691.1160866318, "status": "disponivel", "_src": "Luciana/DEZEMBRO 2026"}, {"empreendimento": "Vila Imperial", "unidade": "1", "m2_casa": 108.0, "m2_terreno": 160.0, "preco": 1092595.3977885472, "entrada_20": 218519.07955770945, "valor_financiar": 874076.3182308378, "status": "disponivel", "_src": "Vila Imperial/DEZEMBRO 2026"}, {"empreendimento": "Veneza", "unidade": "15", "m2_casa": 101.06, "m2_terreno": 200.0, "preco": 1029608.5317347364, "sinal_10": 102960.85317347365, "saldo_devedor": 926647.6785612628, "status": "disponivel", "_src": "Veneza/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "1", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 8, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "2", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 9, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "3", "m2_casa": 134.23, "m2_terreno": null, "preco": 937342.6245885647, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "937342.62458856474", "_row": 10, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "4", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 11, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "5", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 12, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "6", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 13, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "7", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "", "_row": 14, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "8", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "", "_row": 15, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "9", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 16, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "10", "m2_casa": 134.23, "m2_terreno": null, "preco": 1566010.0420973138, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "1566010.0420973138", "_row": 17, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "11", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 18, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "12", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 19, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "13", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 20, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "14", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "vendido", "_raw_preco": "VENDIDA", "_row": 21, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "3", "m2_casa": 134.23, "m2_terreno": null, "preco": 1433331.201337556, "preco_total_com_moveis": 1613331.201337556, "status": "disponivel", "_raw_preco": "1433331.2013375559", "_row": 22, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "15", "m2_casa": 134.23, "m2_terreno": null, "preco": 1501994.1850991219, "preco_total_com_moveis": 1651994.1850991219, "status": "disponivel", "_raw_preco": "1501994.1850991219", "_row": 23, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "15", "m2_casa": 134.23, "m2_terreno": null, "preco": 1482549.4494759722, "preco_total_com_moveis": 1632549.4494759722, "status": "disponivel", "_raw_preco": "1482549.4494759722", "_row": 24, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "17", "m2_casa": 134.23, "m2_terreno": null, "preco": 1501994.1850991219, "preco_total_com_moveis": 1651994.1850991219, "status": "disponivel", "_raw_preco": "1501994.1850991219", "_row": 25, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "18", "m2_casa": 134.23, "m2_terreno": null, "preco": 1501994.1850991219, "preco_total_com_moveis": 1651994.1850991219, "status": "disponivel", "_raw_preco": "1501994.1850991219", "_row": 26, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "19", "m2_casa": 134.23, "m2_terreno": null, "preco": 1471932.4595227332, "preco_total_com_moveis": 1621932.4595227332, "status": "disponivel", "_raw_preco": "1471932.4595227332", "_row": 27, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "20", "m2_casa": 134.23, "m2_terreno": null, "preco": 1471932.4595227332, "preco_total_com_moveis": 1621932.4595227332, "status": "disponivel", "_raw_preco": "1471932.4595227332", "_row": 28, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "21", "m2_casa": 134.23, "m2_terreno": null, "preco": 1501994.1850991219, "preco_total_com_moveis": 1651994.1850991219, "status": "disponivel", "_raw_preco": "1501994.1850991219", "_row": 29, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "22", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "#VALUE!", "_row": 30, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "23", "m2_casa": 134.23, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "#VALUE!", "_row": 31, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "24", "m2_casa": 134.23, "m2_terreno": null, "preco": 1865711.627185045, "preco_total_com_moveis": 1895844.627185045, "status": "disponivel", "_raw_preco": "1865711.627185045", "_row": 32, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "25", "m2_casa": 134.23, "m2_terreno": null, "preco": 2144714.6947367736, "preco_total_com_moveis": 2324714.6947367736, "status": "disponivel", "_raw_preco": "2144714.6947367736", "_row": 33, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}, {"empreendimento": "Quinta das Parreiras", "unidade": "26", "m2_casa": 159.78, "m2_terreno": null, "preco": null, "preco_total_com_moveis": null, "status": "disponivel", "_raw_preco": "#VALUE!", "_row": 34, "_src": "Quinta das Parreiras/DEZEMBRO 2026"}], "flags": ["Quinta das Parreiras unid. 7 e 8: disponíveis sem preço na planilha (célula vazia).", "Quinta das Parreiras unid. 22, 23 e 26: erro de fórmula (#VALUE!) na planilha — sem preço.", "Quinta das Parreiras: unidade '3' listada 2x (R$937.343 e R$1.433.331) e unidade '15' listada 2x (R$1.501.994 e R$1.482.549) — provável erro de numeração na origem.", "Monte Mor Q35/L14 (Casa 22): listada 2x — uma linha R$302.813 e outra VENDIDA. Linha VENDIDA deve ser a correta."]};
+const UNITS = DATA.units;
+document.getElementById('flaglist').innerHTML = DATA.flags.map(f=>'<li>'+f+'</li>').join('');
+
+const flaggedUnits = new Set();
+UNITS.forEach(u=>{
+  if(u.empreendimento==='Quinta das Parreiras' && ['3','15','7','8','22','23','26'].includes(u.unidade)) flaggedUnits.add(u._src+'#'+u._row);
+  if(u.empreendimento==='Monte Mor' && u.unidade.indexOf('L14')>-1) flaggedUnits.add(u._src+'#'+(u.unidade||'')+u.status);
+});
+
+const fmtBRL = n => n==null ? null : n.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const fmtM2 = n => n==null ? '—' : n.toLocaleString('pt-BR',{minimumFractionDigits:0,maximumFractionDigits:2});
+
+let activeDev='Todos', query='', sortKey='empreendimento', sortDir=1, onlyDisp=false;
+
+const devs = ['Todos', ...Array.from(new Set(UNITS.map(u=>u.empreendimento)))];
+function buildTabs(){
+  const t=document.getElementById('tabs');
+  t.innerHTML = devs.map(d=>{
+    const c = d==='Todos'? UNITS.length : UNITS.filter(u=>u.empreendimento===d).length;
+    return `<button class="tab${d===activeDev?' active':''}" data-d="${d}">${d}<span class="cnt">${c}</span></button>`;
+  }).join('');
+  t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{activeDev=b.dataset.d;buildTabs();render();});
+}
+
+function rows(){
+  let r = UNITS.slice();
+  if(activeDev!=='Todos') r=r.filter(u=>u.empreendimento===activeDev);
+  if(onlyDisp) r=r.filter(u=>u.status==='disponivel');
+  if(query){
+    const q=query.toLowerCase();
+    r=r.filter(u=>[u.empreendimento,u.unidade,u.status,u.m2_casa,u.m2_terreno,u.preco].join(' ').toLowerCase().includes(q));
+  }
+  r.sort((a,b)=>{
+    let x=a[sortKey], y=b[sortKey];
+    if(sortKey==='unidade'){ // numeric-aware
+      const nx=parseFloat(x), ny=parseFloat(y);
+      if(!isNaN(nx)&&!isNaN(ny)){x=nx;y=ny;}
+    }
+    if(x==null)x=sortKey==='preco'||sortKey.indexOf('m2')===0?-Infinity:'';
+    if(y==null)y=sortKey==='preco'||sortKey.indexOf('m2')===0?-Infinity:'';
+    if(x<y)return -1*sortDir; if(x>y)return 1*sortDir;
+    // tiebreak by dev then unit
+    return (a.empreendimento+a.unidade).localeCompare(b.empreendimento+b.unidade);
+  });
+  return r;
+}
+
+function render(){
+  const r=rows();
+  const tb=document.getElementById('tbody');
+  if(!r.length){ tb.innerHTML='<tr><td colspan="6" class="empty">Nenhuma unidade encontrada.</td></tr>'; }
+  else tb.innerHTML = r.map(u=>{
+    const sold = u.status!=='disponivel';
+    const key = u._src+'#'+u._row;
+    const flagged = flaggedUnits.has(key) || flaggedUnits.has(u._src+'#'+(u.unidade||'')+u.status);
+    const warn = flagged?'<span class="warnflag" title="Ver nota de verificação de dados">⚠︎</span>':'';
+    const preco = u.preco==null
+      ? '<span class="preco none">sem preço</span>'
+      : '<span class="preco">'+fmtBRL(u.preco)+'</span>';
+    const stCls = sold?'st-vend':'st-disp';
+    const stTxt = u.status.charAt(0).toUpperCase()+u.status.slice(1);
+    return `<tr class="${sold?'row-sold':''}">
+      <td data-l="Empreend."><span class="dev">${u.empreendimento}</span></td>
+      <td data-l="Unidade"><span class="unidade">${u.unidade}</span>${warn}</td>
+      <td class="num m2" data-l="M² casa">${u.m2_casa!=null?fmtM2(u.m2_casa)+' <small>m²</small>':'—'}</td>
+      <td class="num m2" data-l="M² terreno">${u.m2_terreno!=null?fmtM2(u.m2_terreno)+' <small>m²</small>':'—'}</td>
+      <td class="num" data-l="Preço">${preco}</td>
+      <td class="c-status" data-l="Status"><span class="status ${stCls}"><span class="dot"></span>${stTxt}</span></td>
+    </tr>`;
+  }).join('');
+
+  const disp=r.filter(u=>u.status==='disponivel').length;
+  document.getElementById('count').innerHTML=`<b>${r.length}</b> unidade(s) · <b>${disp}</b> disponível(is)`;
+
+  document.querySelectorAll('thead th').forEach(th=>{
+    const k=th.dataset.k; th.classList.toggle('sorted',k===sortKey);
+    th.querySelector('.arr').textContent = k===sortKey?(sortDir>0?'▲':'▼'):'';
+  });
+}
+
+document.querySelectorAll('thead th').forEach(th=>th.onclick=()=>{
+  const k=th.dataset.k;
+  if(k===sortKey)sortDir*=-1; else {sortKey=k;sortDir=1;}
+  document.getElementById('sortsel').value=k; render();
+});
+document.getElementById('sortsel').onchange=e=>{sortKey=e.target.value;sortDir=1;render();};
+document.getElementById('q').oninput=e=>{query=e.target.value;render();};
+document.getElementById('onlyDisp').onchange=e=>{onlyDisp=e.target.checked;render();};
+
+buildTabs(); render();
+</script>
